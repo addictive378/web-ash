@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-tactical: var(--tactical);
+
+  --font-sans: "Geist Mono Variable", "Geist Mono", "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo Variable", "Archivo", "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-serif: "Archivo Variable", "Archivo", "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", "Inter Variable", ui-monospace, monospace;
+  --font-ui: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
+:root {
+  /* Core Palette: Obsidian neutral canvas + solid matte charcoal surfaces + warm sage deliberate accent (#b8c29a) */
+  --background: #060608;
+  --foreground: #fafafa;
+  --card: #101115;
+  --card-foreground: #fafafa;
+  --popover: #0d0e12;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #181a20;
+  --secondary-foreground: #fafafa;
+  --muted: #16181e;
+  --muted-foreground: #a1a1aa;
+  --accent: #1d2028;
+  --accent-foreground: #fafafa;
+  --border: #2c2e36;
+  --input: #6b6e79;
+  --ring: #fafafa;
+  --tactical: #b8c29a;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    color-scheme: dark;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Companion Inter font for crisp form controls & dense UI inputs */
+  input,
+  textarea,
+  select {
+    font-family: var(--font-ui);
+  }
+
+  /* Base-layer pointer affordance (R-39) */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* High-contrast keyboard focus indicator across every control (R-32) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #fafafa;
+    outline-offset: 2px;
+  }
+}
+
+/* Geometric Archivo display typography for headings and section structure */
+.font-editorial {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+/* Fluid scale helpers for smooth reflow from phone (360px) through desktop (1440px) */
+.text-hero-fluid {
+  font-size: clamp(2.15rem, 5.2vw, 4.35rem);
+  line-height: 1.04;
+}
+
+.text-section-fluid {
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+}
+
+/* Luminous white studio halo ring framing the 3D luminous fairy centerpiece */
+.halo-ring {
+  border-radius: 9999px;
+  border: 14px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 0 38px rgba(255, 255, 255, 0.28),
+    0 0 90px rgba(255, 255, 255, 0.12),
+    inset 0 0 28px rgba(255, 255, 255, 0.22);
+}
+
+@media (max-width: 768px) {
+  .halo-ring {
+    border-width: 9px;
+    box-shadow:
+      0 0 24px rgba(255, 255, 255, 0.22),
+      inset 0 0 18px rgba(255, 255, 255, 0.16);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Seamless slow-moving portfolio marquee — pauses on hover, focus, or explicit Pause button */
+@keyframes portfolio-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-marquee-track {
+    animation: portfolio-marquee 46s linear infinite;
+    will-change: transform;
+  }
+
+  .portfolio-marquee-wrapper:hover .portfolio-marquee-track,
+  .portfolio-marquee-wrapper:focus-within .portfolio-marquee-track,
+  .portfolio-marquee-wrapper[data-paused="true"] .portfolio-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-page-enter,
+  .portfolio-marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Clean minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: #32353f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525666;
+}
