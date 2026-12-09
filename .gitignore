@@ -6,3 +6,10 @@ out/
 .env*.local
 tsconfig.tsbuildinfo
 
+# Local agent & design files (not part of web deployment)
+.agents/
+.gemini/
+AGENTS.md
+GEMINI.md
+design/
+
